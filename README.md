@@ -10,6 +10,8 @@ My original goal was to prove the pointwise assertion that the excess length ten
 
 On November 30, 2026, I learned that Jacob Branch had already made a preprint public with an overlapping result. I obtained the result in this draft independently, with ChatGPT’s help, before I became aware of Branch’s work. This note records how I arrived at the result; it does not claim priority of public publication.
 
+[ChatGPT research review · 单条「审稿结论」回复](https://chatgpt.com/s/t_6b0dbb8d344c819187834588d9f0d563). This page shows only the selected reply and does not display its original timestamp.
+
 ## Manuscript
 
 - [Original LaTeX source](erdos295_exceptional_sets.tex), unchanged apart from the filename. The author field is the placeholder retained from the original research draft.
@@ -19,7 +21,7 @@ Related work: [Jacob Branch’s preprint and submission record](https://erdospro
 
 ## 中文说明
 
-我是 Pengcheng Chen。北京时间 2026 年 11 月 25 日，我通过与 ChatGPT 对话得到了这份论文草稿，并把 LaTeX 文件下载到本地。11 月 25 日是我本人记录的获取和下载日期，不是公开发表日期。现有聊天记录能另外核实的是：核心例外集结论在北京时间 11 月 27 日 01:49:43 之前已出现在对话里，不能据此确定本地下载的具体时间。
+我是 Pengcheng Chen。北京时间 2026 年 11 月 25 日，我通过与 ChatGPT 对话得到了这份论文草稿，并把 LaTeX 文件下载到本地。11 月 25 日是我本人记录的获取和下载日期，不是公开发表日期。现有聊天记录能另外核实的是：核心例外集结论在北京时间 11 月 27 日 01:49:43 之前已出现在对话里，不能据此确定本地下载的具体时间。上面的单条分享页不显示该回复的发送时间。
 
 我原本想证明超额项数随分母下限增长而逐点趋于无穷，但没有成功。这份草稿得到的是例外集估计，包括在一个小例外集之外成立的对数级下界。
 
