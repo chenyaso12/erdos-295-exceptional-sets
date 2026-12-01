@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Exceptional-set bounds for Erdos Problem 295}}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Ww}{\mathcal W}
+\newcommand{\dd}{\Delta}
+\newcommand{\lc}{\operatorname{lcm}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathbin{\triangle}}
+\title{Exceptional-set bounds for Erd\H{o}s Problem 295}
+\author{\small Research draft --- author attribution pending}
+\date{25 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $k(N)$ denote the minimum length of a representation of $1$ as a sum of distinct unit fractions with denominators at least $N$, and put $\Delta(N)=k(N)-(e-1)N$. We prove that, uniformly for $X\ge3$ and $T\ge0$, the number of integers $N\le X$ with $\Delta(N)\le T$ is at most
+\[
+ C_1\sqrt{X(T+1)}\left(2+\frac{\log X}{T+1}\right)^{C_2(T+1)},
+\]
+for absolute constants $C_1,C_2>0$. In particular, for every $\varepsilon>0$ there exists $c_\varepsilon>0$ such that the exceptional set for $\Delta(N)\ge c_\varepsilon\log N$ has size $O_\varepsilon(X^{1/2+\varepsilon})$. The proof uses stability of near-optimal representations, reduced-denominator heights of differences of harmonic interval sums, and a multiscale covering argument. For fixed $A\ge0$, we refine the logarithmic factor in the estimate for $\Delta(N)\le A$, and for $A<(5-e)/2$ we obtain the stronger bound $O_A(\sqrt{X/\log X})$. These are exceptional-set estimates; the pointwise divergence asked for by Erd\H{o}s remains open in this work.
+\end{abstract}
+\noindent\textbf{Keywords:} Egyptian fractions, harmonic sums, denominator heights, exceptional sets.\par
+\section{Introduction}
+For each positive integer $N$, define
+\[
+ k(N)=\min\left\{|S|: S\subseteq\Z_{\ge N}\text{ finite},\ \sum_{n\in S}\frac1n=1\right\}.
+\]
+Erd\H{o}s and Straus \cite{ES} proved $-O(1)<k(N)-(e-1)N\ll N/\log N$. Erd\H{o}s and Graham \cite[p.~35]{EG} ask whether $k(N)-(e-1)N\to+\infty$, now catalogued as Problem 295 \cite{Bloom295}. Related results on short intervals of denominators, such as \cite{Croot}, concern a different restriction from the minimum-length question studied here.
+
+The recently established uniform bound of $O(1+\log\log b)$ for the length of an Egyptian fraction expansion of a proper positive rational $a/b$ \cite{OAI,BvD} improves the upper error bound to $O(\log N)$; see Section~\ref{sec:upper}. The purpose of this paper is to give a matching lower bound outside a quantitatively small exceptional set. Our lower bounds do not use the short Egyptian fraction theorem.
+
+Write
+\[
+ \dd(N)=k(N)-(e-1)N,\qquad E(X,T)=\#\{N\in\N:N\le X,\ \dd(N)\le T\}.
+\]
+All logarithms are natural. Absolute implied constants are understood unless dependence is explicitly indicated.
+
+\begin{theorem}[Uniform exceptional-set estimate]\label{thm:main}
+There exist absolute constants $C_1,C_2>0$ such that for every $X\ge3$ and $T\ge0$,
+\begin{equation}\label{eq:main}
+ E(X,T)\le C_1\sqrt{X(T+1)}\left(2+\frac{\log X}{T+1}\right)^{C_2(T+1)}.
+\end{equation}
+\end{theorem}
+\begin{corollary}\label{cor:density}
+For every $\varepsilon>0$ there is $c_\varepsilon>0$ such that
+\begin{equation}\label{eq:density}
+ \#\{N\le X:\dd(N)<c_\varepsilon\log N\}\ll_\varepsilon X^{1/2+\varepsilon}.
+\end{equation}
+If $T=T(X)\ge0$ and $T=o(\log X)$, then $E(X,T)\le X^{1/2+o(1)}$.
+\end{corollary}
+
+The following refinements use a slightly more precise tail estimate.
+\begin{theorem}[Fixed thresholds]\label{thm:fixed}
+Let $A\ge0$ be fixed and put $s_A=\lfloor A+(e-1)/2\rfloor$. If $s_A=0$, then $E(X,A)=O_A(1)$. If $s_A\ge1$, then
+\begin{equation}\label{eq:fixed}
+ E(X,A)\ll_A\sqrt X(\log X)^{s_A-1}.
+\end{equation}
+In addition, if $0\le A<(5-e)/2$, then
+\begin{equation}\label{eq:weighted}
+ E(X,A)\ll_A\sqrt{X/\log X}.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:main} uses only elementary estimates for prime counting (Chebyshev's upper bound). In proving Theorem~\ref{thm:fixed} we use the prime number theorem and, for \eqref{eq:weighted}, the classical continued fraction of $e$. No statement of pointwise divergence is inferred from the exceptional-set bounds.
+
+\section{Stability and denominator heights}\label{sec:stability}
+For a rational $r$, let $q(r)$ be its positive reduced denominator (with $q(0)=1$), and let $\Hh(r)=\log q(r)$. We use repeatedly
+\begin{equation}\label{eq:height}
+ \Hh(r+s)\le\Hh(r)+\Hh(s),\quad
+ \Hh(r+s)\ge\Hh(r)-\Hh(s),\quad
+ |r|\ge e^{-\Hh(r)}\quad(r\ne0).
+\end{equation}
+The first two inequalities follow from divisibility of denominators; the third follows from the integrality of the nonzero reduced numerator.
+
+Define the ideal interval and its sum by
+\[
+ I_N=[N,\lfloor eN\rfloor]\cap\Z,\qquad F(N)=\sum_{n\in I_N}\frac1n.
+\]
+\begin{lemma}[Stability]\label{lem:stability}
+Suppose $X\le N<2X$, $0\le T\le\log X$, and $S\subseteq\Z_{\ge N}$ is a finite set with $\sum_{n\in S}1/n=1$ and $|S|-(e-1)N=\delta\le T$. For sufficiently large $X$, uniformly in these parameters,
+\begin{equation}\label{eq:stable}
+ \delta\ge-e,\qquad |S\diff I_N|\ll\sqrt{X(T+1)},\qquad
+ |S\cap(12X,\infty)|\le12(T+1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $k=|S|$, $m=N+k-1$, $J=[N,m]\cap\Z$, and
+$D=\sum_{n\in J}1/n-1$. The set $J$ maximizes the sum among $k$ distinct denominators at least $N$, so $D\ge0$. Integral comparison gives
+\[
+ 0\le\sum_{n\in J}\frac1n-\log\frac{N+k}{N}\le\frac1N.
+\]
+Since $N+k=eN+\delta$, the lower bound $\delta\ge eN(e^{-1/N}-1)\ge-e$ follows. Also, $\log(1+x)\le x$ gives
+\begin{equation}\label{eq:loss}
+ 0\le D\le \frac{\delta}{eN}+\frac1N\le\frac{T+1}{X}.
+\end{equation}
+Let $b=|J\setminus S|=|S\setminus J|$. For given $b$ the smallest possible loss is obtained by exchanging the largest $b$ elements of $J$ for the smallest $b$ elements above $m$. Thus
+\[
+ D\ge\sum_{i=1}^b\left(\frac1{m-b+i}-\frac1{m+i}\right)
+ \ge\frac{b^2}{m(m+b)}.
+\]
+For large $X$ we have $k\le4X$, $m\le6X$, $b\le4X$. Consequently $b\ll\sqrt{X(T+1)}$. As $|J\diff I_N|\le |\delta|+2\ll T+1$, the symmetric-difference bound follows. Here $T+1\ll\sqrt{X(T+1)}$ in the stated range.
+
+Pair $J\setminus S$ with $S\setminus J$ in any order. All losses are nonnegative, and any added denominator greater than $12X$ contributes at least $1/(6X)-1/(12X)=1/(12X)$. Equation \eqref{eq:loss} proves the tail bound.
+\end{proof}
+
+\begin{lemma}[Short interval least common multiples]\label{lem:lcm}
+If $J$ consists of $a\ge1$ consecutive positive integers, all at most $6X$, then
+\begin{equation}\label{eq:lcm}
+ \log\lc(J)\le a\log(X/a)+O(a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $P=\prod_{n\in J}n$, $L=\lc(J)$. For a prime $p$, let $c_j$ count multiples of $p^j$ in $J$. Then $c_j\ge\lfloor a/p^j\rfloor$; hence
+\[
+ v_p(P)-v_p(L)=\sum_{j:c_j>0}(c_j-1)
+ \ge v_p(a!)-\left\lfloor\frac{\log a}{\log p}\right\rfloor.
+\]
+Multiplying by $\log p$ and summing yields $\log L\le\log P-\log(a!)+\psi(a)$, where $\psi(a)=\sum_{p^j\le a}\log p$. Chebyshev's bound $\pi(y)\ll y/\log y$ implies $\psi(a)\ll a$ (with $a=1$ treated separately). Now $P\le(6X)^a$ and $\log(a!)\ge a\log a-a$ give \eqref{eq:lcm}.
+\end{proof}
+
+\begin{lemma}[Height of a difference]\label{lem:diff}
+There are absolute constants $K_0>16e$ and $C_0>0$ with the following property. Let $X\le N<M<2X$ and $d=M-N$. If $\sqrt X\le H\le X/K_0$ and $H\le d\le4H$, then, writing $h(H)=H\log(X/H)$,
+\begin{equation}\label{eq:heightdiff}
+ \tfrac12 h(H)\le\Hh(F(N)-F(M))\le C_0h(H).
+\end{equation}
+Moreover, for $1\le d\le4X/K_0$,
+\begin{equation}\label{eq:heightupper}
+ \Hh(F(N)-F(M))\ll d\log(X/d).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The ideal intervals overlap, because $M<2X<eN$. After canceling their common terms, the difference is
+\begin{equation}\label{eq:harmdiff}
+ F(N)-F(M)=\sum_{n=N}^{M-1}\frac1n-
+ \sum_{n=\lfloor eN\rfloor+1}^{\lfloor eM\rfloor}\frac1n.
+\end{equation}
+The two disjoint intervals have lengths $d$ and between $d$ and $4d$, and all entries are at most $6X$. Lemma~\ref{lem:lcm} gives \eqref{eq:heightupper} and the upper bound of \eqref{eq:heightdiff}.
+
+For the lower bound let $P=\prod_{n=N}^{M-1}n$. Then $\log P\ge d\log X$. Counting multiples of prime powers in $d$ consecutive integers,
+\[
+ v_p(P)\le v_p(d!)+\left\lfloor\frac{\log(2X)}{\log p}\right\rfloor.
+\]
+For $d\ge\sqrt X$, Chebyshev's bound gives $\pi(4d)\log(2X)\ll d$, uniformly. It follows that
+\begin{equation}\label{eq:largeprime}
+ \sum_{p>4d}v_p(P)\log p\ge d\log(X/d)-O(d).
+\end{equation}
+For each prime $p>4d$ dividing $P$, we have $p^2>6X$, and each of the two intervals of \eqref{eq:harmdiff} contains at most one multiple of $p$. The first contains exactly one, say $ap$. If the second contains none, multiplying \eqref{eq:harmdiff} by $p$ gives the nonzero residue $a^{-1}$ modulo $p$. If it contains $bp$, the residue is $a^{-1}-b^{-1}\ne0$, since $1\le a,b<p$ and $a\ne b$. All reductions here take place in the localization $\Z_{(p)}$ (rationals with denominators prime to $p$). Thus $p$ divides the reduced denominator of the difference, and $v_p(P)=1$. Equation \eqref{eq:largeprime} gives
+\[
+ \Hh(F(N)-F(M))\ge d\log(X/d)-C d
+\]
+for an absolute $C$. Enlarge $K_0$ so that $\log(K_0/4)\ge2C$. Then this bound is at least $\tfrac12d\log(X/d)\ge\tfrac12 h(H)$, using monotonicity of $t\log(X/t)$ on $(0,X/e)$. The upper constant can be fixed independently of further enlargements of $K_0$.
+\end{proof}
+
+\section{Clean scales and the covering argument}\label{sec:cover}
+We first prove Theorem~\ref{thm:main} on $[X,2X)$ for $X$ sufficiently large and $0\le T\le\log X$. For each integer $N$ in this interval with $\dd(N)\le T$, fix one minimizing representation $S_N$. Set
+\[
+ B_N=S_N\cap[1,12X],\quad R_N=S_N\setminus B_N,\quad
+ Q=\sqrt{X(T+1)},\quad U_N=\sum_{n\in B_N}\frac1n-F(N).
+\]
+Lemma~\ref{lem:stability} and \eqref{eq:height} give uniformly
+\begin{equation}\label{eq:bodytail}
+ |R_N|\le12(T+1),\qquad |B_N\diff I_N|\ll Q,\qquad
+ \Hh(U_N)\ll Q\log X.
+\end{equation}
+Choose a sufficiently large absolute constant $K_1$ and use the scales
+\begin{equation}\label{eq:scales}
+ H_j=4^j,\qquad K_1Q\le H_j\le X/K_0,
+ \qquad h_j=H_j\log(X/H_j).
+\end{equation}
+For all sufficiently large $X$ (independently of $T\le\log X$), the scales exist. Their number $L$ satisfies
+\begin{equation}\label{eq:L}
+ L=\frac{\log(X/(T+1))}{2\log4}+O(1),\qquad
+ H_{\min}\asymp Q,\quad H_{\max}\asymp X.
+\end{equation}
+The bounds follow by rounding the endpoints of \eqref{eq:scales} to powers of $4$. The constants depend only on $K_0,K_1$, which are fixed. We have $2\le h_{j+1}/h_j\le4$ whenever both scales occur, by the identity $h(4H)/h(H)=4(1-\log4/\log(X/H))$ and the choice of $K_0$ (enlarged if needed). Also $\log(X/(K_1Q))\ge(\log X)/3$ for all sufficiently large $X$. By monotonicity of $h$, choosing $K_1$ large in terms of the absolute constant of \eqref{eq:bodytail} gives
+\begin{equation}\label{eq:smallbody}
+ \Hh(U_N)+\Hh(U_M)\le h_j/8
+\end{equation}
+for every two exceptional integers and every scale.
+
+Fix an absolute constant $D_0>C_0+2$. Call $j$ clean for $N$ if
+\begin{equation}\label{eq:clean}
+ \frac1{h_j}\sum_{\substack{n\in R_N\\\log n\le D_0h_j}}\log n\le\frac1{32}.
+\end{equation}
+On a clean scale the truncated tail has denominator height at most $h_j/32$ and the reciprocal sum of the unretained tail is at most $|R_N|e^{-D_0h_j}$.
+\begin{lemma}[Budget for nonclean scales]\label{lem:bad}
+Each exceptional integer has at most $C_b(T+1)$ nonclean scales, for an absolute $C_b$.
+\end{lemma}
+\begin{proof}
+For a fixed $n\in R_N$ put $u=\log n$. Its contribution to the left side of \eqref{eq:clean}, summed over all $j$ with $u\le D_0h_j$, is at most $D_0\sum_{r\ge0}2^{-r}=2D_0$. Sum over $n$ and use \eqref{eq:bodytail}. Each nonclean scale contributes more than $1/32$, so one may take $C_b=768D_0$.
+\end{proof}
+
+\begin{lemma}[Two-point exclusion]\label{lem:exclusion}
+If $N<M$ are exceptional and $H_j\le M-N<4H_j$, then $j$ cannot be clean for both.
+\end{lemma}
+\begin{proof}
+Suppose both are clean. Define $G_j(N)=\sum_{n\in B_N}1/n+\sum_{n\in R_N,\ \log n\le D_0h_j}1/n$ and put $Z=G_j(N)-G_j(M)$. By \eqref{eq:heightdiff}, \eqref{eq:smallbody} and \eqref{eq:clean},
+\[
+ \Hh(Z)\ge (1/2-1/8-2/32)h_j=5h_j/16>0.
+\]
+In particular $Z\ne0$. The corresponding upper bound is $\Hh(Z)\le(C_0+1)h_j$. Thus $|Z|\ge e^{-(C_0+1)h_j}$ by \eqref{eq:height}. On the other hand, each full reciprocal sum is $1$, so $Z$ is the difference of the two unretained tail sums. Hence
+\[
+ |Z|\le24(T+1)e^{-D_0h_j}<e^{-(C_0+1)h_j}
+\]
+for sufficiently large $X$, uniformly since $T\le\log X$ and $h_j\gg\sqrt X$. This is a contradiction.
+\end{proof}
+
+\begin{lemma}[Moving interval cover]\label{lem:cover}
+For each prescribed set of $t$ nonclean scales, the exceptional integers having exactly that set can be covered by $O(4^t)$ half-open intervals of length $H_{\min}$.
+\end{lemma}
+\begin{proof}
+Begin with $O(1)$ half-open intervals of length $4H_{\max}$ covering $[X,2X)$, using \eqref{eq:L}. Process the scales in decreasing order. At scale $H_j$ the current intervals have length $4H_j$. If $j$ is clean for the prescribed pattern, any two assigned points in the same interval have distance less than $H_j$ by Lemma~\ref{lem:exclusion}; thus all assigned points fit in one half-open interval of length $H_j$, starting at their minimum. This covering interval need not be contained in its parent. We assign to it only the original points; it does not acquire other points merely because it overlaps another interval. If $j$ is nonclean, partition the parent into four intervals of length $H_j$. Because successive $H_j$ differ by a factor of four, induction gives the claimed bound after all $L$ scales.
+\end{proof}
+
+\section{Proof of the uniform theorem}
+By Lemma~\ref{lem:bad}, put $b=\min\{L,\lfloor C_b(T+1)\rfloor\}$. By Lemma~\ref{lem:cover}, summing over patterns of at most $b$ nonclean scales, and using that a half-open interval of integer length $H_{\min}$ contains at most $H_{\min}$ integers, we obtain
+\begin{equation}\label{eq:binomial}
+ \#\{X\le N<2X:\dd(N)\le T\}\ll Q\sum_{t=0}^{b}\binom Lt4^t.
+\end{equation}
+If $1\le b<L$, take $z=b/(4L)$. Since $0<z\le1$,
+\[
+ \sum_{t=0}^{b}\binom Lt4^t\le z^{-b}(1+4z)^L\le(4eL/b)^b.
+\]
+Here $b\asymp T+1$ and $L\ll\log X$. If $b=L$, the sum is $5^L$ and $L\le C_b(T+1)$. (For $b=0$ the sum is $1$.) In either case the sum is bounded by
+\[
+ \exp\left(C_2(T+1)\log\left(2+\frac{\log X}{T+1}\right)\right)
+\]
+for an absolute $C_2$. This proves the required local bound for $0\le T\le\log X$. For $T>\log X$ the same bound follows from the trivial count $O(X)$, by increasing $C_2$ if necessary, since $(T+1)\log 2>\log X\log 2$. Bounded $X$ is covered by increasing the absolute prefactor.
+
+For the global count, cover $[1,X]$ with dyadic blocks $[2^i,2^{i+1})$ with $2^i\le X$. For fixed $T$, the exponential factor is nondecreasing with the block parameter, so it is at most the corresponding factor at $X$. The sum of the square roots of the block parameters is $O(\sqrt X)$. Small blocks are absorbed into the constant. This proves Theorem~\ref{thm:main}.
+
+For Corollary~\ref{cor:density} it suffices to apply \eqref{eq:main} with $T=c\log X$, since $c\log N\le c\log X$ for $N\le X$. The resulting bound is
+\[
+ X^{1/2+C_2c\log(2+1/c)+o(1)}.
+\]
+Choose $c=c_\varepsilon>0$ so small that $C_2c\log(2+1/c)<\varepsilon/2$; this is possible because $c\log(2+1/c)\to0$ as $c\downarrow0$. The bounded range of $X$ can be absorbed in the implied constant. If $T=o(\log X)$, putting $v=(T+1)/\log X$ gives $(T+1)\log(2+1/v)=o(\log X)$, and $\log(T+1)=o(\log X)$. This proves the second assertion of Corollary~\ref{cor:density}.
+
+\section{Refinement for fixed thresholds}\label{sec:fixed}
+We now prove Theorem~\ref{thm:fixed}. Throughout this section $A\ge0$ is fixed, and we consider integers with $\dd(N)\le A$. Choose a minimizing representation $S_N$ and use the alternative cutoff
+\[
+ B_N=S_N\cap[N,N^2],\qquad R_N=S_N\setminus B_N,\qquad t_N=|R_N|.
+\]
+For sufficiently large $X\le N<2X$, Lemma~\ref{lem:stability} with $T=A$ gives $t_N=O_A(1)$, $|B_N\diff I_N|\ll_A\sqrt X$ and, as $N^2\le4X^2$,
+\begin{equation}\label{eq:bodyfixed}
+ \Hh(U_N)\ll_A\sqrt X\log X,
+ \qquad U_N=\sum_{n\in B_N}1/n-F(N).
+\end{equation}
+Put $k=k(N)$, $m=N+k-1$, $\delta=\dd(N)$, and use $-e\le\delta\le A$. The harmonic number expansion $H_m=\log m+\gamma+1/(2m)+O(m^{-2})$ yields
+\begin{equation}\label{eq:euler}
+ \sum_{n=N}^{m}\frac1n-1=
+ \frac{\delta+(e-1)/2}{eN}+O_A(N^{-2}).
+\end{equation}
+Each tail denominator $n>N^2$ costs at least $1/m-1/N^2=1/(eN)+O_A(N^{-2})$ in a pairing with missing ideal denominators of $[N,m]\cap\Z$. Combining this with \eqref{eq:euler}, and $t_N=O_A(1)$, gives
+\begin{equation}\label{eq:t}
+ t_N\le\delta+(e-1)/2+O_A(1/N)\le A+(e-1)/2+O_A(1/N).
+\end{equation}
+Since $t_N$ is an integer, $t_N\le s_A$ for all sufficiently large $N$, including when $A+(e-1)/2$ is an integer.
+
+For each prime $3N/2<p\le2N$, the interval $I_N$ contains $p$ and no other multiple of $p$. Thus these primes all divide $q(F(N))$, and the prime number theorem implies $\Hh(F(N))\ge (1/2+o(1))N$. By \eqref{eq:bodyfixed},
+\begin{equation}\label{eq:tailheight}
+ \Hh\left(1-F(N)-U_N\right)=\Hh\left(\sum_{n\in R_N}\frac1n\right)\ge N/3
+\end{equation}
+for sufficiently large $N$. In particular $t_N\ge1$. This proves the asserted finiteness when $s_A=0$. When $s_A\ge1$, \eqref{eq:tailheight} and subadditivity yield
+\begin{equation}\label{eq:max}
+ \log(\max R_N)\ge N/(3s_A).
+\end{equation}
+
+\subsection{Window counting}
+Use the scales of Section~\ref{sec:cover}, now with $H_{\min}\asymp_A\sqrt X$ and $H_{\max}\asymp_A X$. Enlarge $K_1$ to ensure \eqref{eq:smallbody} with \eqref{eq:bodyfixed}. Choose the upper cutoff constant $K_0$ additionally large in terms of $A$ so that $D_0(X/K_0)\log K_0<X/(3s_A)$. This is possible with the same fixed $D_0$, because the constants in Lemma~\ref{lem:diff} are independent of enlargements of $K_0$. The largest denominator in $R_N$ is excluded from every truncated tail by \eqref{eq:max}. All other definitions and Lemma~\ref{lem:exclusion} remain valid: the proof only uses the bound on $\Hh(U_N)$, the tail count, and \eqref{eq:clean}.
+
+A nonclean scale must therefore have some $n\in R_N\setminus\{\max R_N\}$ with
+\[
+ \frac{h_j}{32s_A}<\log n\le D_0h_j.
+\]
+For each such $n$ the possible indices form a consecutive window of length at most $w_A=2+\lceil\log_2(32s_AD_0)\rceil$, since $h_{j+1}\ge2h_j$. The nonclean scales for each $N$ are covered by at most $s_A-1$ windows. Empty windows may be added if necessary. The number of window patterns is $O_A((L+1)^{s_A-1})$, because a window of length bounded by $w_A$ is specified by its starting index and length. For a fixed pattern, treat every layer in the union of the windows as nonclean, whether or not it is actually nonclean. Outside that union the assigned points are all clean. Lemma~\ref{lem:cover}'s proof gives $O_A(4^{(s_A-1)w_A})=O_A(1)$ leaf intervals of length $H_{\min}\asymp_A\sqrt X$ per pattern. The local count is therefore $O_A(\sqrt X(\log X)^{s_A-1})$. Dyadic summation proves \eqref{eq:fixed}.
+
+\subsection{A weighted comparison when the tail has one term}
+For $0\le A<(5-e)/2$, either there are only finitely many exceptions or $t_N=1$ for every sufficiently large exception, by \eqref{eq:t}--\eqref{eq:tailheight}. Write its single tail denominator as $d_N$. Thus
+\begin{equation}\label{eq:one}
+ F(N)+U_N=1-1/d_N,\qquad \log d_N\ge N/3.
+\end{equation}
+Define the cost of a finite set $B\subseteq[N,N^2]\cap\Z$ by
+\[
+ \Ww_N(B)=\sum_{n\in B\diff I_N}\left|\frac1n-\frac1{eN}\right|.
+\]
+By separating deletions from additions, the exact identity
+\begin{equation}\label{eq:cost}
+ \Ww_N(B)=F(N)-\sum_{n\in B}\frac1n+\frac{|B|-|I_N|}{eN}
+\end{equation}
+holds. For our $B_N$, the right-hand side is $O_A(1/N)$, since $F(N)=1+O(1/N)$ by integral comparison, \eqref{eq:one} holds, and $|B_N|-|I_N|=O_A(1)$. In particular, $\Ww_N(B_N)\ll_A1/N$.
+
+\begin{lemma}[Cost of matching two bodies]\label{lem:cost}
+There is an absolute $c>0$ such that for sufficiently large $X$ the following holds. Suppose $X\le N<M<2X$, $s=M-N$, and
+\[
+ \sqrt{X/\log X}\le s\le X^{2/3}.
+\]
+If $B_N\subseteq[N,N^2]$, $B_M\subseteq[M,M^2]$ are finite sets of integers and their reciprocal sums are equal, then
+\begin{equation}\label{eq:costlower}
+ \Ww_N(B_N)+\Ww_M(B_M)\ge c\frac{s^2\log X}{X^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a sufficiently small absolute $\alpha>0$ and put $Y=\alpha s\log X$. Choose a smaller absolute $\tau>0$ and put $h=\tau Y$. Uniformly in the indicated range of $s$, we have $Y>4s$, $Y^2>6X$, $h/s\to\infty$ and $h=o(X)$. Let $P=\prod_{n=N}^{M-1}n$. The same prime-power comparison as in Lemma~\ref{lem:diff} gives
+\[
+ \sum_{p>Y}v_p(P)\log p\ge s\log(X/s)-O(Y).
+\]
+Indeed $\pi(Y)\log(2X)\ll Y$, since $\log Y\asymp\log X$. As $\log(X/s)\ge(\log X)/3$, choosing $\alpha$ small ensures that at least $c_1s$ different primes $p>Y$ divide $P$, for an absolute $c_1>0$. Each occurs exactly once, because $p>s$ and $p^2>2X$.
+
+We show that at most $c_1s/2$ of these primes have a multiple in $[eN-2h,eN+2h]$. Write a divisor occurrence as $up\in[N,M)$, so $u\le U_{\max}=2X/Y$. If $vp$ lies in the indicated right-hand interval, then $|v-eu|p\le2h+es\ll h$, hence $\|eu\|\ll hu/X$. Here $\|x\|$ denotes the distance to the nearest integer.
+
+We use two classical consequences of the continued fraction expansion
+\[e=[2;1,2,1,1,4,1,1,6,1,\ldots].\]
+They are
+\begin{equation}\label{eq:rotation}
+ \|eu\|\gg\frac{1}{u\log(2u)},\qquad
+ \#\{1\le u\le U:\|eu\|\le\eta\}\ll U\eta+\log(2U)\quad(0<\eta\le1/2).
+\end{equation}
+For completeness, if $q_j\le U<q_{j+1}$ are successive convergent denominators, the displayed expansion and exponential lower growth of $q_j$ give $q_{j+1}\ll q_j\log(2q_j)$. The best-approximation property and $\|q_je\|\ge1/(q_j+q_{j+1})$ prove the first bound (take $U=u$). In any block of $q_j$ consecutive indices the rotation points lie within $1/q_j$ of a translated uniform grid, because $|e-p_j/q_j|<1/(q_jq_{j+1})$. The block contains $O(q_j\eta+1)$ points with distance at most $\eta$ to an integer. At most $O(U/q_j+1)$ blocks suffice (including a partial block); their total is $O(U\eta+\log(2U))$. This proves \eqref{eq:rotation}; bounded $U$ is absorbed in the constants.
+
+From the first bound of \eqref{eq:rotation} each qualifying $u$ is at least $U_{\min}=c_2\sqrt{X/(h\log X)}$, with a sufficiently small positive absolute constant $c_2$. Split $[U_{\min},U_{\max}]$ into dyadic blocks $[U,2U)$. In each block the second bound of \eqref{eq:rotation} gives $O(hU^2/X+\log X)$ possible $u$ (if the distance threshold is larger than $1/2$ the same estimate follows trivially). Each such $u$ yields at most $O(s/U+1)$ possible integers $p$, without requiring primality. Summing gives at most a constant times
+\[
+ \frac{sh}{Y}+\frac{hX}{Y^2}+\frac{s\log X}{U_{\min}}+(\log X)^2.
+\]
+The first two terms are at most $\tau s$ and $(\tau/\alpha)s$ respectively, using $s^2\log X\ge X$. The last two are $o(s)$ uniformly, since $U_{\min}\gg X^{1/6}/\log X$ and $s\ge\sqrt{X/\log X}$. Choose $\tau$ sufficiently small after $\alpha$ has been fixed. This proves the claimed $c_1s/2$ bound.
+
+For each of the remaining $\gg s$ primes $p>Y$, the first interval in \eqref{eq:harmdiff} contains exactly one multiple of $p$, of valuation one, and the second contains none, since the second lies in $[eN-2h,eN+2h]$. Thus $F(N)-F(M)$ has reduced denominator divisible by $p$. Equality of the body sums implies that some modification denominator in $B_N\diff I_N$ or $B_M\diff I_M$ must be divisible by $p$. It cannot be within distance $h$ of either $eN$ or $eM$: both such neighborhoods lie in the right-hand interval because $es=o(h)$. Since modification denominators are at most $4X^2$ and $Y^4>4X^2$ for large $X$, each can account for at most three of these primes. Consequently there are $\gg s$ modifications, counting the two bodies separately, at distance at least $h$ from their respective endpoints. Each costs $\gg h/X^2$: for $n\le eN-h$ or $n\ge eN+h$, monotonicity of the reciprocal function gives this bound at the nearest endpoint of the excluded neighborhood, and similarly at $M$. The sum of the costs is therefore $\gg sh/X^2\gg s^2\log X/X^2$, proving \eqref{eq:costlower}.
+\end{proof}
+
+\subsection{Completion of the single-tail bound}
+Fix a small absolute $\beta>0$. In any subinterval of $[X,2X)$ of length at most $\beta X$, equations \eqref{eq:heightupper}, \eqref{eq:bodyfixed} and \eqref{eq:one} give, for two exceptions $N,M$ at distance $s\ge1$,
+\[
+ \Hh(1/d_N-1/d_M)\ll s\log(X/s)+O_A(\sqrt X\log X).
+\]
+Choose $\beta$ small enough, in particular less than $4/K_0$, so that the right-hand side is $<X/4$ for large $X$. Yet $|1/d_N-1/d_M|\le e^{-X/3}$, so by \eqref{eq:height} the two denominators are identical. Thus the two body sums are equal. It follows also that $\Hh(F(N)-F(M))\ll_A\sqrt X\log X$. For $\sqrt X\le s\le\beta X$, the lower bound in the proof of Lemma~\ref{lem:diff} gives $\Hh(F(N)-F(M))\gg s\log(X/s)$ (with $\beta$ decreased if necessary). By monotonicity, $s\ll_A\sqrt X$: to see this, evaluate $t\log(X/t)$ at $t=C\sqrt X$ with $C$ sufficiently large in terms of the preceding height constant. The case $s<\sqrt X$ already satisfies this bound.
+
+If $s\ge\sqrt{X/\log X}$, Lemma~\ref{lem:cost} now applies for sufficiently large $X$; since the two costs sum to $O_A(1/X)$, it gives $s\ll_A\sqrt{X/\log X}$. The same bound is immediate for smaller $s$. Thus in each of $O(1)$ subintervals of length $\beta X$ covering $[X,2X)$, the exceptions have diameter $O_A(\sqrt{X/\log X})$. Dyadic summation proves \eqref{eq:weighted}. In particular, the refinements in Theorem~\ref{thm:fixed} need no assumptions on the largest denominator of a minimizing representation.
+
+\section{The upper bound and the scope of the result}\label{sec:upper}
+For $N\ge2$, let $m$ be the largest integer with $\sum_{n=N}^m1/n<1$. Integral comparison gives $m=eN+O(1)$, and the remaining rational $r=1-\sum_{n=N}^m1/n$ satisfies $0<r\le1/(m+1)$. Its reduced denominator $b$ divides $\lc(1,\ldots,m)$, so $\log b=O(N\log N)$. A positive rational admits a finite distinct-unit-fraction expansion even by the classical greedy algorithm: for a reduced proper fraction $a/b$, choose $d=\lceil b/a\rceil$; if the remainder is nonzero its numerator before reduction is strictly smaller than $a$, and its value is strictly smaller than $1/d$. Thus the process terminates and the denominators increase. Since each new unit fraction is at most $r$, its denominator is at least $m+1$. This also establishes the existence of the minimum $k(N)$ independently of the short expansion theorem (and $k(1)=1$).
+
+Applying the uniform short Egyptian fraction theorem \cite{OAI,BvD} to $r$ instead gives an expansion with $O(1+\log\log b)=O(\log N)$ distinct terms; the same denominator check ensures no repetitions with the initial interval. Together with the lower bound $\dd(N)\ge-e$ from integral comparison, this yields $k(N)=(e-1)N+O(\log N)$. Hence Corollary~\ref{cor:density} gives the correct order of the excess outside an exceptional set of size $O_\varepsilon(X^{1/2+\varepsilon})$.
+
+Neither Theorem~\ref{thm:main} nor Theorem~\ref{thm:fixed} excludes an infinite, sufficiently sparse sequence on which the excess remains bounded. In particular, the proof does not settle Erd\H{o}s Problem 295. The lower bounds are independent of any proposed conjecture on modular inverses or continued fractions of harmonic sums.
+
+\paragraph{Provenance and status.} This is an AI-assisted research draft prepared for mathematical review. The arguments have been re-derived and checked within that process, but have not been independently refereed or formally verified. Author attribution and a full priority check remain to be completed before submission. No numerical experiment is used as a proof input.
+
+\begin{thebibliography}{9}
+\bibitem{ES} H.~D.~Ruderman (proposer), P.~Erd\H{o}s and E.~G.~Straus (solvers),
+Representation of 1 by Egyptian fractions, Problem E2232, \emph{Amer. Math. Monthly} \textbf{78} (1971), 302--303. \href{https://doi.org/10.2307/2317539}{doi:10.2307/2317539}.
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Math\'ematique, no.~28, Geneva, 1980.
+\bibitem{Bloom295} T.~F.~Bloom, Erd\H{o}s Problem \#295, \url{https://www.erdosproblems.com/295} (problem catalogue; consulted 25 November 2026 via indexed record).
+\bibitem{Croot} E.~S.~Croot III, On unit fractions with denominators in short intervals, \emph{Acta Arith.} \textbf{99} (2001), 99--114. \href{https://doi.org/10.4064/aa99-2-1}{doi:10.4064/aa99-2-1}.
+\bibitem{OAI} OpenAI, Short Egyptian fractions, preprint, 25 September 2026. \href{https://github.com/openai/math/tree/main/preprints/Short-Egyptian-fractions-September-25-2026}{Repository}.
+\bibitem{BvD} T.~F.~Bloom and W.~van Doorn, Optimal bounds for the length and number of unit fraction representations, preprint, 20 October 2026, \href{https://hexagonmath.org/2610.00407v1}{Hexagon 2610.00407v1}.
+\end{thebibliography}
+\end{document}
