@@ -12,6 +12,13 @@ On November 30, 2026, I learned that Jacob Branch had already made a preprint pu
 
 [ChatGPT research review · 单条「审稿结论」回复](https://chatgpt.com/s/t_6b0dbb8d344c819187834588d9f0d563). This page shows only the selected reply and does not display its original timestamp.
 
+Additional selected excerpts (not full conversations):
+
+- [Research prompt on the density-one bound · 密度一问题的单条研究提问](https://chatgpt.com/s/p_6b105c1c86f88191a8f182b26b60c0c4)
+- [ChatGPT response on the density-one bound · 密度一估计的单条回复](https://chatgpt.com/s/t_6b105c0252488191a526aeb0d5b646ab)
+
+These shared excerpts do not establish when the manuscript was first published.
+
 ## Manuscript
 
 - [Original LaTeX source](erdos295_exceptional_sets.tex), unchanged apart from the filename. The author field is the placeholder retained from the original research draft.
